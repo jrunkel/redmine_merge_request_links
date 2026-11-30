@@ -5,7 +5,7 @@
   <%= content_tag(:span,
                   merge_request.display_id,
                   class: 'merge-request-id') %>
-  <%= link_to(merge_request.title, merge_request.url) %>
+  <%= link_to(merge_request.title, merge_request.url, title: merge_request.title) %>
   <span class="merge-request-by-line">
     <%= l(:mrl_label_by) %>
     <%= content_tag(:span,

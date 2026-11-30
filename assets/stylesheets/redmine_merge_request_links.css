@@ -4,9 +4,15 @@ div#issue-changesets {
 
 div#issue-merge-requests {
   float: right;
-  width: 45%;
-  margin: 1em 0 2em 1em;
-  padding-left: 1em;
+  width: 30%;
+  max-width: 22rem;
+  margin: 0.5em 0 1em 1em;
+  font-size: 0.8125rem;
+}
+
+div#issue-merge-requests h3 {
+  font-size: 0.875rem;
+  margin-bottom: 0.4em;
 }
 
 @media screen and (max-width: 899px) {
@@ -20,10 +26,10 @@ div#issue-merge-requests {
 }
 
 .merge-request {
-  padding: 5px 0 5px 30px;
+  padding: 3px 0 3px 26px;
   border-top: solid 1px #ddd;
   background-repeat: no-repeat;
-  background-size: 20px 20px;
+  background-size: 16px 16px;
   background-position: 2px 50%;
 }
 
@@ -51,7 +57,10 @@ div#issue-merge-requests {
 .merge-request a {
   display: block;
   font-weight: bold;
-  margin: 4px 0;
+  margin: 2px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .merge-request-state {
@@ -59,8 +68,9 @@ div#issue-merge-requests {
   background-color: #5aa51d;
   color: #fff;
   font-weight: bold;
-  padding: 2px 5px;
+  padding: 1px 4px;
   border-radius: 2px;
+  font-size: 0.75rem;
   float: right;
 }
 
