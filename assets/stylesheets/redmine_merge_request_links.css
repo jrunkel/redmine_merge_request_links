@@ -101,3 +101,16 @@ td.merge_requests .merge-request-state {
   padding: 2px 0;
   text-align: center;
 }
+
+/* Keep journals clear of the floating box (35% + 1.5em margin). Only on
+   issues that have merge requests; the box is rendered right before
+   #history. */
+#issue-merge-requests ~ #history .journal {
+  max-width: calc(65% - 3em);
+}
+
+@media screen and (max-width: 899px) {
+  #issue-merge-requests ~ #history .journal {
+    max-width: none;
+  }
+}
