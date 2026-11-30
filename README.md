@@ -15,7 +15,7 @@ The following platforms are supported:
 
 ## Requirements
 
-* Redmine 3 (tested with 3.4.6)
+* Redmine 4.2 to 7.0 (tested with 7.0.3)
 
 ## Installation
 
@@ -27,10 +27,11 @@ $ rake redmine:plugins:migrate RAILS_ENV=production
 ```
 
 This plugin requires an additional view hook which can be added by
-applying a patch to your Redmine instance. From your Redmine path run:
+applying a patch to your Redmine instance. From your Redmine path run
+the patch matching your Redmine version (`patches/`), e.g. for 7.0:
 
 ```bash
-$ git apply plugins/redmine_merge_request_links/patches/view_hook_issues_show_after_details_redmine_3.4.patch
+$ git apply plugins/redmine_merge_request_links/patches/view_hook_issues_show_after_details_redmine_7.0.patch
 ```
 
 or if you use EasyRedmine

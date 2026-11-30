@@ -45,7 +45,6 @@ module RedmineMergeRequestLinks
         end
 
         base.class_eval do
-          unloadable
           alias_method :initialize_available_filters_without_merge_requests, :initialize_available_filters
           alias_method :initialize_available_filters, :initialize_available_filters_with_merge_requests
           alias_method :available_columns_without_merge_requests, :available_columns
@@ -57,8 +56,4 @@ module RedmineMergeRequestLinks
       end
     end
   end
-end
-
-unless IssueQuery.included_modules.include?(RedmineMergeRequestLinks::Patches::IssueQueryPatch)
-  IssueQuery.send(:include, RedmineMergeRequestLinks::Patches::IssueQueryPatch)
 end

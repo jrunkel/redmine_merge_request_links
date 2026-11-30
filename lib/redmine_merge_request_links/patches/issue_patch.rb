@@ -9,7 +9,3 @@ module RedmineMergeRequestLinks
     end
   end
 end
-
-unless Issue.included_modules.include?(RedmineMergeRequestLinks::Patches::IssuePatch)
-  Issue.send(:include, RedmineMergeRequestLinks::Patches::IssuePatch)
-end

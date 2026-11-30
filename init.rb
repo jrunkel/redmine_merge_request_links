@@ -1,18 +1,27 @@
-require 'redmine'
-
 Redmine::Plugin.register :redmine_merge_request_links do
   name 'Redmine Merge Request Links'
   author 'Tim Fischbach'
   description 'Display links to Gitlab merge requests and GitHub pull requests'
-  version '2.2.0'
+  version '2.3.0'
   url 'https://github.com/tf/redmine_merge_request_links'
   author_url 'https://github.com/tf'
 
-  requires_redmine version_or_higher: '3.0'
+  requires_redmine version_or_higher: '4.2'
 
   project_module :merge_request_links do
     permission :view_associated_merge_requests, {}
   end
 end
 
-require_relative 'lib/redmine_merge_request_links'
+# Redmine >= 6 runs this file in a to_prepare block with lib/ managed by
+# Zeitwerk, so patches are applied here instead of when their files load.
+{
+  Issue => RedmineMergeRequestLinks::Patches::IssuePatch,
+  IssueQuery => RedmineMergeRequestLinks::Patches::IssueQueryPatch,
+  QueriesHelper => RedmineMergeRequestLinks::Patches::QueriesHelperPatch
+}.each do |target, patch|
+  target.include(patch) unless target.included_modules.include?(patch)
+end
+
+# Registers the hook listener (on class definition).
+RedmineMergeRequestLinks::Hooks
