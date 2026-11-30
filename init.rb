@@ -6,7 +6,7 @@ Redmine::Plugin.register :redmine_merge_request_links do
   url 'https://github.com/tf/redmine_merge_request_links'
   author_url 'https://github.com/tf'
 
-  requires_redmine version_or_higher: '4.2'
+  requires_redmine version_or_higher: '6.0'
 
   project_module :merge_request_links do
     permission :view_associated_merge_requests, {}

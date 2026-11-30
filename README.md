@@ -15,7 +15,7 @@ The following platforms are supported:
 
 ## Requirements
 
-* Redmine 4.2 to 7.0 (tested with 7.0.3)
+* Redmine 6.0 to 7.0 (tested with 7.0.3); use v2.2.0 or upstream master for older Redmine versions
 
 ## Installation
 
