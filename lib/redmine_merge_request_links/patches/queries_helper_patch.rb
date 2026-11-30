@@ -1,25 +1,18 @@
 module RedmineMergeRequestLinks
   module Patches
+    # Prepended to QueriesHelper (alias_method chains break other plugins
+    # that prepend column_value, e.g. redmine_checklists).
     module QueriesHelperPatch
-      def self.included(base)
-
-        def column_value_with_merge_requests(column, item, value)
-          if column.name == :merge_requests
-            if User.current.allowed_to?(:view_associated_merge_requests, item.project)
-              render :partial => 'merge_request_links/column', :locals => { :merge_requests => value }
-            else
-              ''
-            end
+      def column_value(column, item, value)
+        if column.name == :merge_requests
+          if User.current.allowed_to?(:view_associated_merge_requests, item.project)
+            render :partial => 'merge_request_links/column', :locals => { :merge_requests => value }
           else
-            column_value_without_merge_requests(column, item, value)
+            ''
           end
+        else
+          super
         end
-
-        base.class_eval do
-          alias_method :column_value_without_merge_requests, :column_value
-          alias_method :column_value, :column_value_with_merge_requests
-        end
-
       end
     end
   end

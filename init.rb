@@ -15,12 +15,17 @@ end
 
 # Redmine >= 6 runs this file in a to_prepare block with lib/ managed by
 # Zeitwerk, so patches are applied here instead of when their files load.
+unless Issue.included_modules.include?(RedmineMergeRequestLinks::Patches::IssuePatch)
+  Issue.include(RedmineMergeRequestLinks::Patches::IssuePatch)
+end
+
+# Prepended, not alias_method chains: other plugins (redmine_checklists)
+# prepend the same methods.
 {
-  Issue => RedmineMergeRequestLinks::Patches::IssuePatch,
   IssueQuery => RedmineMergeRequestLinks::Patches::IssueQueryPatch,
   QueriesHelper => RedmineMergeRequestLinks::Patches::QueriesHelperPatch
 }.each do |target, patch|
-  target.include(patch) unless target.included_modules.include?(patch)
+  target.prepend(patch) unless target.ancestors.include?(patch)
 end
 
 # Registers the hook listener (on class definition).
