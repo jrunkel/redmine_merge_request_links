@@ -12,7 +12,9 @@ div#issue-merge-requests {
 
 div#issue-merge-requests h3 {
   font-size: 1rem;
-  margin-bottom: 0.4em;
+  /* Puts the first separator line on the same height as the bottom line
+     of the History/Notes tabs next to the box (Redmine 7 default theme). */
+  margin-bottom: 16px;
 }
 
 @media screen and (max-width: 899px) {
